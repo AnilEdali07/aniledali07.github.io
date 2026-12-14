@@ -109,6 +109,7 @@ function route() {
     film.pause()
     active.hidden = true
   }
+  window.dmhtController?.view(article?.dataset.project === "dmht")
   active = article
   if (!article) {
     project.close()
@@ -199,4 +200,5 @@ chapterButtons.forEach(b => b.onclick = () => {
   if (film.getBoundingClientRect().top < 60) film.scrollIntoView({block:'center'})
 })
 route()
+
 

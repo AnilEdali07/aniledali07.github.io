@@ -245,3 +245,59 @@ video{width:100%;background:black;aspect-ratio:16/9;border-radius:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
 
+
+/* Çift mikroyapılı ısıl işlem */
+.dmht{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1.2fr;align-items:stretch}
+.model-preview{background:#131c26;display:grid;place-items:center}
+.model-preview canvas,#thermal{width:100%;display:block;height:auto}
+.dmht .desc{justify-content:center;padding:clamp(24px,3.1vw,48px)}
+.dmht .desc h3{font-size:clamp(1.5rem,2.35vw,2.3rem)}
+.dmht .more{margin-top:0}.job-sim a{color:var(--rust);font-weight:750;display:inline-flex;align-items:center;gap:8px}
+.job-sim a:hover,.citation a:hover{text-decoration:underline}
+.simbox{overflow:hidden;background:#10161e;color:white;border-radius:10px}
+#thermal{max-width:700px;margin:0 auto}
+.sim-head,.transport,.tempkey,.dm-tabs{display:flex;align-items:center}
+.sim-head{justify-content:space-between;padding:16px 22px 2px;gap:5px;font-size:.95rem}
+.tempkey{gap:10px;font:500 .8rem var(--mono)}
+.tempkey i{background:linear-gradient(90deg,#4175a3,#30a1c8,#6bb4ab,#eba646,#fb5b1c,#ffcb6f);width:90px;height:8px;border-radius:4px}
+.transport{gap:18px;padding:10px 22px 19px}
+.transport button{color:white;font-weight:700;min-height:40px;font-size:.93rem;white-space:nowrap}
+#runDM{background:#ff763c;color:var(--night);width:104px;border-radius:6px}
+#rateDM{min-width:3rem}
+#dm-time{flex:1;min-width:40px;accent-color:#ff703a;height:30px;cursor:pointer}
+.dm-tabs{flex-wrap:wrap;gap:6px;margin-top:16px}
+.dm-tabs button{background:#eff1f4;padding:9px 12px;flex-grow:1;border-radius:6px;font-size:.94rem;font-weight:680}
+.dm-tabs button:hover{background:#e1e6eb}
+.dm-tabs button[aria-pressed=true]{color:white;background:#15191f}
+.dm-note h3{margin-top:22px}
+.dm-note{min-height:9.2rem}
+.micro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}
+.micro img{width:100%;height:auto}
+.micro figcaption strong{display:block;color:var(--ink);font-weight:800;font-size:1.18rem}
+.method{margin-top:24px;padding:16px 0;border-block:1px solid var(--stroke)}
+.method summary{font-weight:750}.method summary:before{content:"+";margin-right:8px;color:var(--rust)}
+.method[open] summary:before{content:"−"}
+.method p{margin-top:16px}
+.project .citation{margin-top:22px;font-size:.94rem!important}
+.citation a{color:var(--rust);font-weight:750}
+@media(max-width:740px){
+ .dmht{display:flex}.dmht .desc h3{font-size:1.35rem}
+ .dmht .desc{padding:22px}.micro{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dm-note{min-height:13em}
+ .sim-head{padding:13px 12px 4px;font-size:.84rem}
+ .tempkey{font-size:.75rem;gap:6px}.tempkey i{width:46px}
+ .transport{padding:6px 10px 10px;gap:9px}.transport button{font-size:.87rem}
+ #runDM{width:76px}#rateDM{min-width:33px}
+ .dm-tabs{gap:4px}.dm-tabs button{font-size:.875rem;padding:9px}
+ .simbox{margin-inline:-8px}
+}
+@media(max-width:375px){
+ .sim-head{flex-wrap:wrap}.transport{gap:6px}
+}
+
+
+@media(max-width:530px){
+ .dm-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dm-tabs button{font-size:.82rem;line-height:1.18;padding:10px 3px;min-height:42px}
+}
+
