@@ -412,7 +412,12 @@
       else if(waitForPlayer&&entry.intersectionRatio>.55){
         waitForPlayer=false
         if(!run&&t===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)start()
-      }else if(!entry.isIntersecting&&run)stop()
+      }else if(!entry.isIntersecting&&run){
+        // An observer message can describe an earlier scroll position.
+        // Resolve the current viewport before pausing a newly selected chapter.
+        const box=entry.target.getBoundingClientRect(),panel=get('#project').getBoundingClientRect()
+        if(box.top>=panel.bottom||box.bottom<=panel.top)stop()
+      }
     }
   },{threshold:[0,.56]})
   observe.observe(diskBox);observe.observe(get('#hp-player'))
