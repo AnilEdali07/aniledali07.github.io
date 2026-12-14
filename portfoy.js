@@ -79,7 +79,7 @@ filters.forEach(btn => btn.onclick = () => {
 const project = $('#project')
 const viewer = $('#viewer')
 const full = $('img', viewer)
-const film = $('video')
+const film = $('.flight-player video')
 const panels = all('[data-project]')
 const lookup = new Map(panels.map(p => ['#'+p.dataset.project,p]))
 const originalTitle = document.title
@@ -110,6 +110,8 @@ function route() {
     active.hidden = true
   }
   window.dmhtController?.view(article?.dataset.project === "dmht")
+  window.workshop?.open(article?.dataset.project)
+  window.driveViewer?.open(article?.dataset.project)
   active = article
   if (!article) {
     project.close()
