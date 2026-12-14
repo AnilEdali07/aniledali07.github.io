@@ -193,3 +193,22 @@
  .wk-cards .desc{padding:20px}
 }
 
+/* Uçuş kaydı */
+.flight-player{grid-template-columns:minmax(0,1fr);gap:14px}
+.flight-player video{max-height:63dvh;object-fit:contain}
+.flight-player .chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.flight-player .chapters button{display:flex;gap:8px;align-items:baseline;font-size:.875rem;line-height:1.35;background:#eff1f4;padding:12px 10px;min-height:45px}
+.flight-player .chapters button:hover{background:#e2e6ea}
+.flight-player .chapters button[aria-pressed=true]{background:#16212b;color:white}
+.flight-player .chapters .mono{font-size:.8rem;margin:0}
+@media(max-width:1070px){
+ .flight-player .chapters{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:750px){
+ .flight-player .chapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flight-player .chapters button{padding:9px 10px;font-size:.84rem}
+}
+@media(max-width:510px){
+ .flight-player .chapters button{font-size:.81rem;display:block;line-height:1.28}
+ .flight-player .chapters .mono{display:block;font-size:.75rem;margin-bottom:3px}
+}
