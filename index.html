@@ -23,6 +23,10 @@
 <script src="atolye.js?v=1" defer></script>
 <script src="portfoy.js?v=3" defer></script>
 <style>
+.pt6-launch{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:24px 0 14px}
+.pt6-launch span{font-size:.86rem;color:#505968}
+.pt6-launch a.primary{display:inline-flex;border-radius:7px;background:#bc410d;color:white;font-weight:700;padding:13px 20px;text-decoration:none}
+.pt6-launch a.primary:hover{background:#953509}
 .pt6-card{grid-column:1/-1}
 .pt6-card .cover{background:#f1f5f7;aspect-ratio:2.2}
 .pt6-card .cover img{object-fit:contain}
@@ -80,7 +84,7 @@
   <div class="sr" id="count" role="status"></div>
   <div class="cards"><a class="card pt6-card" href="#pt6a-27" data-set="tasarim" aria-label="PT6A-27 turboprop motor projesini incele">
  <div class="cover"><img src="gorseller/pt6-kesit.svg" alt="" loading="lazy"></div>
- <div class="desc"><p class="tag">Mekanik tasarım · CAD</p><h3>PT6A-27 turboprop motor</h3><p>Sekiz modüllü bir kesit modeli üzerinden güç aktarımını, kanat profillerini ve yataklara ulaşan yağ yollarını inceledim.</p><span class="more"><svg class="ic ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Projeyi incele</span></div>
+ <div class="desc"><p class="tag">Mekanik tasarım · CAD</p><h3>PT6A-27 turboprop motor</h3><p>Sekiz modüllü bir kesit modeli üzerinden güç aktarımını, kanat profillerini ve yataklara ulaşan yağ yollarını inceledim.</p><span class="more"><svg class="ic ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>3B model ve proje detayı</span></div>
 </a><a class="card bitirme" href="#bitirme" data-set="analiz" aria-label="Santrifüj kompresör çarkı projesini incele">
  <div class="cover"><img src="gorseller/gerilme.webp" alt="" loading="lazy"></div>
  <div class="desc"><p class="tag">Yapısal analiz</p><h3>Santrifüj kompresör çarkı</h3><p>Akış basıncı ve dönme yükü altında en yüksek gerilmenin kanat köklerinde oluştuğunu hesapladım.</p><span class="more"><svg class="ic ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Projeyi incele</span></div>
@@ -134,6 +138,8 @@
  <h2 tabindex="-1" id="title-pt6a-27">PT6A-27 turboprop motor</h2>
  <p class="summary">Güç türbininden pervane miline kadar hareket nasıl aktarılıyor? Bu yolu izlemek için açık teknik belgelerden yararlanarak PT6A-27’nin sekiz modülünü aynı koordinat sisteminde bir araya getirdim.</p>
  <dl class="values"><div><dt>Montaj</dt><dd>2.920 katı</dd></div><div><dt>Kanat kesitleri</dt><dd>132 profil</dd></div><div><dt>Yağ yolları</dt><dd>149 geçiş</dd></div></dl>
+ <div class="pt6-launch"><a class="primary" href="pt6/" target="_blank" rel="noopener">3B motoru incele ↗</a><span>40 MB · Yeni sekmede açılır</span></div>
+ <p class="fine">Motoru sürükleyerek döndür, yakınlaştır ve bir parçaya dokun. Parça ağacından modülleri ayırabilir, kesit ve yağ yolları görünümlerine geçebilirsin.</p>
  <div class="pt6-views" role="group" aria-label="Motor görünüşü"><input class="sr" type="radio" name="pt6-view" id="pt6-kesit" checked><label for="pt6-kesit">Boyuna kesit</label><figure class="visual"><a class="zoom" href="gorseller/pt6-kesit.svg" aria-label="Solda pervane redüktörü, ortada türbinler, sağda kompresör ve aksesuar kutusu. görselini büyüt"><img src="gorseller/pt6-kesit.svg" alt="Solda pervane redüktörü, ortada türbinler, sağda kompresör ve aksesuar kutusu." loading="lazy"><svg class="ic ic-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/></svg></a><figcaption>Solda pervane redüktörü, ortada türbinler, sağda kompresör ve aksesuar kutusu.</figcaption></figure><input class="sr" type="radio" name="pt6-view" id="pt6-montaj" ><label for="pt6-montaj">Dış görünüş</label><figure class="visual"><a class="zoom" href="gorseller/pt6-montaj.svg" aria-label="PT6A-27 montajı ve motor gövdesinin çevresindeki boru hatları. görselini büyüt"><img src="gorseller/pt6-montaj.svg" alt="PT6A-27 montajı ve motor gövdesinin çevresindeki boru hatları." loading="lazy"><svg class="ic ic-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/></svg></a><figcaption>PT6A-27 montajı ve motor gövdesinin çevresindeki boru hatları.</figcaption></figure></div>
  <h3>İki kademede devir düşürme</h3>
  <p>İlk kademede üç, ikinci kademede beş planet dişli bulunuyor. İki kademenin diş sayılarından hesapladığım toplam redüksiyon oranı 15,07. Bu oranla güç türbininin 33.159 dev/dk hızı, pervane milinde yaklaşık 2.200 dev/dk’ya karşılık geliyor.</p>
