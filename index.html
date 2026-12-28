@@ -22,6 +22,23 @@
 <script src="dmht.js?v=3" defer></script>
 <script src="atolye.js?v=1" defer></script>
 <script src="portfoy.js?v=3" defer></script>
+<style>
+.pt6-card{grid-column:1/-1}
+.pt6-card .cover{background:#f1f5f7;aspect-ratio:2.2}
+.pt6-card .cover img{object-fit:contain}
+@media(min-width:760px){
+.pt6-card{display:grid;grid-template-columns:1.5fr 1fr;align-items:center}
+.pt6-card .cover{width:100%;height:100%;aspect-ratio:auto;min-height:265px}
+}
+.pt6-views{margin:1.5rem 0;display:flex;flex-wrap:wrap;gap:8px}
+.pt6-views label{border-radius:7px;border:1px solid #ccd1d5;cursor:pointer;padding:9px 14px;font-weight:600}
+.pt6-views input:checked+label{background:#17232f;color:white;border-color:#17232f}
+.pt6-views input:focus-visible+label{outline:3px solid #df5019;outline-offset:2px}
+.pt6-views .visual{order:1;width:100%;margin-top:8px;display:none}
+.pt6-views input:checked+label+.visual{display:block}
+.pt6-views .zoom{background:#f1f5f7}
+.pt6-views img{aspect-ratio:2.25;object-fit:contain}
+</style>
 </head>
 <body id="ust">
 <a class="skip" href="#projeler">Projelere geç</a>
@@ -61,7 +78,10 @@
  <section id="projeler" class="work"><div class="wrap">
   <div class="section-head"><h2>Seçili projeler<span>.</span></h2><div class="filters" role="group" aria-label="Projeleri filtrele"><button type="button" aria-pressed="true" data-filter="all">Tümü</button><button type="button" aria-pressed="false" data-filter="analiz">Analiz</button><button type="button" aria-pressed="false" data-filter="simulasyon">Simülasyon</button><button type="button" aria-pressed="false" data-filter="tasarim">Tasarım</button><button type="button" aria-pressed="false" data-filter="imalat">İmalat</button></div></div>
   <div class="sr" id="count" role="status"></div>
-  <div class="cards"><a class="card bitirme" href="#bitirme" data-set="analiz" aria-label="Santrifüj kompresör çarkı projesini incele">
+  <div class="cards"><a class="card pt6-card" href="#pt6a-27" data-set="tasarim" aria-label="PT6A-27 turboprop motor projesini incele">
+ <div class="cover"><img src="gorseller/pt6-kesit.svg" alt="" loading="lazy"></div>
+ <div class="desc"><p class="tag">Mekanik tasarım · CAD</p><h3>PT6A-27 turboprop motor</h3><p>Sekiz modüllü bir kesit modeli üzerinden güç aktarımını, kanat profillerini ve yataklara ulaşan yağ yollarını inceledim.</p><span class="more"><svg class="ic ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Projeyi incele</span></div>
+</a><a class="card bitirme" href="#bitirme" data-set="analiz" aria-label="Santrifüj kompresör çarkı projesini incele">
  <div class="cover"><img src="gorseller/gerilme.webp" alt="" loading="lazy"></div>
  <div class="desc"><p class="tag">Yapısal analiz</p><h3>Santrifüj kompresör çarkı</h3><p>Akış basıncı ve dönme yükü altında en yüksek gerilmenin kanat köklerinde oluştuğunu hesapladım.</p><span class="more"><svg class="ic ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Projeyi incele</span></div>
 </a><a class="card simulasyon" href="#simulasyon" data-set="simulasyon analiz" aria-label="Akıncı uçuş simülasyonu projesini incele">
@@ -109,7 +129,23 @@
 <footer><div class="wrap"><a class="brand" aria-label="Kemal Anıl Edalı, ana sayfa" href="#ust">KAE<span></span></a><details class="privacy"><summary>Ziyaret istatistikleri</summary><p>Sayfa ziyaretleri ve açılan projeler için çerez kullanmayan <a href="https://www.goatcounter.com/privacy" rel="noopener noreferrer" target="_blank">GoatCounter</a> hizmetini kullanıyorum. İstatistikleri yalnızca ben görebiliyorum.</p><button id="optout" type="button">Bu tarayıcıda ölçümü durdur</button></details><a href="#ust">Başa dön</a></div></footer>
 <dialog class="project" id="project">
  <div class="toolbar"><span class="mono">Proje detayı</span><button type="button" id="copy"><svg class="ic ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M15 5V4q0-1-1-1H4Q3 3 3 4v10q0 1 1 1h1"/></svg><span>Bağlantıyı kopyala</span></button><button type="button" id="close" aria-label="Projeyi kapat"><svg class="ic ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
- <article data-project="shrink-fit" hidden>
+ <article data-project="pt6a-27" hidden>
+ <p class="tag">Mekanik tasarım · CAD</p>
+ <h2 tabindex="-1" id="title-pt6a-27">PT6A-27 turboprop motor</h2>
+ <p class="summary">Güç türbininden pervane miline kadar hareket nasıl aktarılıyor? Bu yolu izlemek için açık teknik belgelerden yararlanarak PT6A-27’nin sekiz modülünü aynı koordinat sisteminde bir araya getirdim.</p>
+ <dl class="values"><div><dt>Montaj</dt><dd>2.920 katı</dd></div><div><dt>Kanat kesitleri</dt><dd>132 profil</dd></div><div><dt>Yağ yolları</dt><dd>149 geçiş</dd></div></dl>
+ <div class="pt6-views" role="group" aria-label="Motor görünüşü"><input class="sr" type="radio" name="pt6-view" id="pt6-kesit" checked><label for="pt6-kesit">Boyuna kesit</label><figure class="visual"><a class="zoom" href="gorseller/pt6-kesit.svg" aria-label="Solda pervane redüktörü, ortada türbinler, sağda kompresör ve aksesuar kutusu. görselini büyüt"><img src="gorseller/pt6-kesit.svg" alt="Solda pervane redüktörü, ortada türbinler, sağda kompresör ve aksesuar kutusu." loading="lazy"><svg class="ic ic-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/></svg></a><figcaption>Solda pervane redüktörü, ortada türbinler, sağda kompresör ve aksesuar kutusu.</figcaption></figure><input class="sr" type="radio" name="pt6-view" id="pt6-montaj" ><label for="pt6-montaj">Dış görünüş</label><figure class="visual"><a class="zoom" href="gorseller/pt6-montaj.svg" aria-label="PT6A-27 montajı ve motor gövdesinin çevresindeki boru hatları. görselini büyüt"><img src="gorseller/pt6-montaj.svg" alt="PT6A-27 montajı ve motor gövdesinin çevresindeki boru hatları." loading="lazy"><svg class="ic ic-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/></svg></a><figcaption>PT6A-27 montajı ve motor gövdesinin çevresindeki boru hatları.</figcaption></figure></div>
+ <h3>İki kademede devir düşürme</h3>
+ <p>İlk kademede üç, ikinci kademede beş planet dişli bulunuyor. İki kademenin diş sayılarından hesapladığım toplam redüksiyon oranı 15,07. Bu oranla güç türbininin 33.159 dev/dk hızı, pervane milinde yaklaşık 2.200 dev/dk’ya karşılık geliyor.</p>
+ <div class="split"><figure class="visual"><a class="zoom" href="gorseller/pt6-disli.svg" aria-label="Aksesuar kutusundaki giriş mili ve altı tahrik. görselini büyüt"><img src="gorseller/pt6-disli.svg" alt="Aksesuar kutusundaki giriş mili ve altı tahrik." loading="lazy"><svg class="ic ic-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/></svg></a><figcaption>Aksesuar kutusundaki giriş mili ve altı tahrik.</figcaption></figure><div><h3>Aksesuar kutusundaki altı tahrik</h3><p>Marş jeneratörü ve pompalar için hesaplanan mil hızlarını eğitim kitabındaki 37.500 dev/dk örneğiyle karşılaştırdım. En büyük fark 0,62 dev/dk oldu. Redüktör, aksesuar kutusu ve pompalarda toplam 28 düz dişli çiftinin geometrik uyumunu 5.068 konumda kontrol ettim.</p></div></div>
+ <div class="split"><div><h3>Kökten uca kanat profili</h3><p>12 kanat ailesinden her biri için 11 kesit çıkardım. İlk kompresör rotorunda kord uzunluğu kökte 40,82 mm iken uçta 48,19 mm’ye ulaşıyor. Kesitleri üst üste getirerek burulmayı ve kalınlık değişimini karşılaştırdım.</p></div><figure class="visual"><a class="zoom" href="gorseller/pt6-kanat.svg" aria-label="Birinci kompresör rotorunun kök, orta ve uç kesitleri. görselini büyüt"><img src="gorseller/pt6-kanat.svg" alt="Birinci kompresör rotorunun kök, orta ve uç kesitleri." loading="lazy"><svg class="ic ic-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/></svg></a><figcaption>Birinci kompresör rotorunun kök, orta ve uç kesitleri.</figcaption></figure></div>
+ <div class="split"><figure class="visual"><a class="zoom" href="gorseller/pt6-yag.svg" aria-label="Basınç hatları turuncu, yağ dönüşleri mavi gösterildi. görselini büyüt"><img src="gorseller/pt6-yag.svg" alt="Basınç hatları turuncu, yağ dönüşleri mavi gösterildi." loading="lazy"><svg class="ic ic-zoom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/></svg></a><figcaption>Basınç hatları turuncu, yağ dönüşleri mavi gösterildi.</figcaption></figure><div><h3>Yağ kanallarını nasıl kontrol ettim?</h3><p>Kanalların içine sanal mastarlar yerleştirerek katı malzemeyle kesişip kesişmediklerini sınadım. Birleşmesi gereken 89 bağlantıyı ve ayrı kalması gereken 9 geçiş çiftini kontrol ettim. Bu yöntem geometrik açıklığı gösteriyor. Debi ve basınç kaybını hesaplamadım.</p></div></div>
+ <h3>Modelin sınırları</h3>
+ <p>Bu eğitim modelini Python, CadQuery ve FreeCAD ile yapay zekâ desteği kullanarak hazırladım. Kanat profilleri, döküm içi kanallar ve bazı dişli ölçüleri yaklaşık olarak oluşturuldu. Model imalat ve bakım için kullanılamaz.</p>
+ <p class="fine"><a href="https://sistemas.anac.gov.br/certificacao/Produtos/Espec/EM-8005-13i.pdf#page=19" target="_blank" rel="noopener noreferrer">ANAC tip sertifikası</a> · <a href="https://studylib.net/doc/27739087/pt6a-small-customer-training-optimizado-compress" target="_blank" rel="noopener noreferrer">PT6A eğitim kitabı</a></p>
+ <a class="related" href="#bitirme">Santrifüj kompresör çarkı analizini incele</a>
+</article>
+  <article data-project="shrink-fit" hidden>
   <p class="tag">Talaşlı imalat · Takımhane</p>
   <h2 id="title-shrink-fit" tabindex="-1">Montajlı takım rafı</h2>
   <p class="summary">Sık kullanılan parmak frezeleri shrink-fit tutucularına takılı hâlde saklamak için bir raf düzeni kurdum. Aynı takım yeniden gerektiğinde operatör, montajı tekrarlamadan takımı raftan alabiliyor.</p>
