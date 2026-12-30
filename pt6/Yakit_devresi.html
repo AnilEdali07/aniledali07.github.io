@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>PT6A-27 · Yakıt devresi</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.52 'Segoe UI',system-ui,sans-serif;color:#143448;background:#eef4f6;--teal:#006c68;--navy:#0d2b3d;--line:#ccdde2;--sub:#456072}
+body,h1,h2,p{margin:0}
+a{color:var(--teal);text-underline-offset:3px}
+button{font:inherit;cursor:pointer;color:inherit;background:white;border:1px solid var(--line)}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid #cd6612;outline-offset:3px}
+header{background:var(--navy);color:white}
+.wrap{max-width:1400px;width:94%;margin:auto}
+header .wrap,.row,.tools,.key,.home,.cta,.brand,.source{display:flex;align-items:center;gap:10px}
+header .wrap,.row,.tools{justify-content:space-between}
+header .wrap{min-height:60px}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand svg{color:#66dbcb}
+.brand span{font-size:12px;color:#98ded6;letter-spacing:.1em;border-left:1px solid #385567;padding-left:12px}
+header a,.cta{text-decoration:none;font-weight:600;font-size:14px;color:white}
+.home{min-height:44px}.home:hover{text-decoration:underline}
+.row{margin:26px 0 18px}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em;line-height:1.13}
+.intro{font-size:15px;margin-top:6px;color:var(--sub)}
+.eyebrow{font-weight:700;font-size:11px;letter-spacing:.125em;text-transform:uppercase;color:var(--teal)}
+#toggle{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:8px 14px;min-height:44px;font-size:14px;white-space:nowrap;font-weight:600}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.modes a{display:flex;align-items:center;justify-content:center;gap:9px;background:white;border:1px solid var(--line);padding:9px 15px;border-radius:9px;font-size:14px;min-height:44px;color:var(--navy);font-weight:600;text-decoration:none}
+.modes a span{font:600 12px Consolas,monospace;color:#657b87}
+.modes a:hover,#toggle:hover{background:#e1f6f2;border-color:var(--teal)}
+.modes [aria-current]{background:var(--teal);border-color:var(--teal);color:white}
+.modes [aria-current] span{color:#a5e6da}
+.modes [aria-current]:hover{background:#005855}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(298px,25vw,356px);gap:16px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;min-width:0;box-shadow:0 4px 8px #10374c05}
+.board{display:flex;flex-direction:column}
+.tools{padding:15px 20px;border-bottom:1px solid #dde8eb;flex-wrap:wrap;gap:6px 12px}
+.key{font-size:13px;color:var(--sub);gap:6px;flex-wrap:wrap}
+.key i{width:19px;height:4px;display:inline-block;border-radius:4px;background:var(--teal)}
+.key i+i{margin-left:8px;background:#b1c2cc}
+.paper{display:flex;flex:1;align-items:center;background:radial-gradient(#d9e3e7 .85px,transparent 1px) 0 0/16px 16px}
+#diagram{display:block;width:100%}
+.legend{display:flex;gap:5px 20px;flex-wrap:wrap;padding:13px 20px;border-top:1px solid #dde8eb;font-size:13px;color:var(--sub)}
+.legend b{color:var(--navy);margin-right:4px}
+.edge{fill:none;stroke:#b0c3cb;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.live .edge{stroke:var(--teal);stroke-width:5}
+.flow{fill:none;stroke:#92f3d9;stroke-width:2;stroke-dasharray:6 17;stroke-linecap:round;opacity:0;animation:move 1.25s linear infinite;animation-play-state:paused}
+body.running .live .flow{opacity:1;animation-play-state:running}
+@keyframes move{to{stroke-dashoffset:-46}}
+.arrow,.joint{fill:#849ea9}
+.live .arrow,.live .joint{fill:var(--teal)}
+.node rect{fill:white;stroke:#9bb3c0;stroke-width:1.6}
+.node{color:#415f70}
+.node text,.tag{font:600 14px 'Segoe UI',system-ui,sans-serif;fill:#455f6e;paint-order:stroke;stroke:#fff;stroke-width:4;stroke-linejoin:round}
+.node.live{color:white}
+.node.live text{fill:#004f50}
+.node .label,.node .value{stroke-width:7px}
+.node.live rect{fill:var(--teal);stroke:var(--teal)}
+.node:focus-visible{outline:none}
+a.node:hover rect,a.node:focus-visible rect{stroke:#bd5805;stroke-width:4}
+a.node:hover text,a.node:focus-visible text{fill:#933e03}
+.caption{font:700 12px 'Segoe UI',system-ui,sans-serif;fill:#557082;letter-spacing:1.4px}
+.signal{font:700 15px Consolas,monospace;fill:#9a4509;stroke:#fff;stroke-width:5px;paint-order:stroke}
+.tag{font-size:13px}
+aside{padding:22px;display:flex;flex-direction:column}
+h2{font-size:23px;line-height:1.2;letter-spacing:-.022em;margin-top:8px}
+aside p{font-size:15px;color:#324e60;margin:10px 0 15px}
+.note{background:#f0f6f8;border-radius:10px;padding:14px 15px;margin-bottom:18px}
+.note b{font-size:13px}
+.note p{font-size:14px;margin:5px 0 0}
+.note a{font-weight:600}
+.parts{margin-top:auto;display:grid;gap:9px}
+.cta{padding:11px 14px;border-radius:9px;justify-content:space-between;background:var(--navy);min-height:45px}
+.cta:hover{background:var(--teal)}
+.cta+.cta{background:white;color:var(--teal);border:1px solid #b2d4d1}
+.cta+.cta:hover{background:#e8faf6}
+.cta svg{flex:none}
+.source{font-size:13px;justify-content:space-between;flex-wrap:wrap;color:var(--sub);margin-top:16px;padding-bottom:20px}
+.source details{flex:1 1 100%}
+summary{width:fit-content;cursor:pointer;font-weight:600;color:var(--teal);padding:8px 0}
+.source p{max-width:94ch;margin:5px 0 12px}
+noscript{display:block;padding:14px}
+@media(max-width:1120px){.grid{grid-template-columns:1fr}.paper{justify-content:center}#diagram{max-width:910px}aside{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.parts{grid-column:1/-1;grid-template-columns:1fr 1fr}.note{margin:0 0 12px}}
+@media(max-width:720px){.wrap{width:calc(100% - 24px)}.row{margin:17px 0 12px;gap:8px;align-items:flex-start}.intro{font-size:13px}.modes{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:10px}.modes a{font-size:13px;padding:6px 2px;grid-column:span 2}.modes a:nth-child(n+4){grid-column:span 3}.modes a span{display:none}.tools{padding:11px 12px}.tools .key{font-size:12px}.key i{width:14px}.tools .eyebrow{font-size:10px;letter-spacing:.06em}.legend{padding:10px 12px;gap:4px 12px;font-size:12px}.grid{gap:10px}.brand{gap:6px}.brand span{padding-left:6px}.brand svg{width:22px}.home{font-size:13px;gap:5px}header .wrap{min-height:52px}#toggle{padding:7px 9px;font-size:13px;gap:4px}aside{display:flex;padding:17px}.parts{grid-template-columns:1fr}.source{font-size:13px}.node text,.tag{font-size:13px}.signal{font-size:14px}.caption{font-size:11px}.paper #diagram{max-width:440px}}
+@media(max-width:369px){.brand span{display:none}.key i+i{margin-left:3px}.tools{padding:9px}.intro{font-size:12px}.modes a{font-size:12px}.tools .eyebrow{font-size:9px}h1{font-size:24px}}
+@media print{.row,#toggle,.modes,header,.source details{display:none}.grid{display:block}.board,.panel{break-inside:avoid}.flow{display:none}.wrap{width:100%}.parts{display:none}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="brand"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="4"/><path d="M16 12L22 3M19 14L30 14M20 18L24 27M16 20L10 29M13 18L2 18M12 14L8 5"/></svg>PT6A-27 <span>R07</span></div>
+ <a class="home" href="./"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3 2 9l6 6M2 9h14"/></svg>3B motora dön</a>
+</div></header>
+<main class="wrap">
+ <div class="row"><div><h1>Yakıt devresi</h1><p class="intro">Bir yol seç, akışı izle. Simgelere dokunarak parçaları 3B açabilirsin.</p></div>
+ <button id="toggle" type="button"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="toggleIcon"/></svg><span>Duraklat</span></button></div>
+ <nav aria-label="Yakıt yolları" class="modes">
+  <a href="#dozaj"><span>01</span>Dozaj</a><a href="#baypas"><span>02</span>FCU baypası</a><a href="#tahliye"><span>03</span>Tahliye</a><a href="#donus"><span>04</span>Pompa dönüşü</a><a href="#filtre"><span>05</span>Filtre baypası</a>
+ </nav>
+ <noscript>Akış şemasını incelemek için JavaScript gerekiyor. <a href="./">Motoru aç</a></noscript>
+ <div class="grid">
+  <section class="panel board" aria-label="Devre şeması">
+   <div class="tools"><span class="eyebrow" id="trail">01 · Dozaj</span><div class="key"><i></i>Seçili yol<i></i>Diğer yollar</div></div>
+   <div class="paper"><svg id="diagram" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Yakıt pompası ve yakıt kontrol ünitesi. Parça simgeleri yeni sekmede 3B modeli açar."></svg></div>
+   <div class="legend"><span><b>P1</b>Dozaj girişi</span><span><b>P2</b>Dozaj çıkışı</span><span><b>Po</b>Pompa emişine dönüş</span></div>
+  </section>
+  <aside class="panel" aria-live="polite" aria-atomic="true">
+   <div><div class="eyebrow" id="kicker"></div><h2 id="title"></h2><p id="explain"></p></div>
+   <div class="note"><b>R07 modelinde</b><p id="evidence"></p></div>
+   <div class="parts" id="parts"></div>
+  </aside>
+ </div>
+ <footer class="source">
+  <span>İşlev şeması · Ölçeksiz. Oklar yönü gösterir. Hareket hızı debiyi veya valf zamanlamasını temsil etmez.</span>
+  <strong>Yalnızca eğitim amaçlı</strong>
+  <details><summary>Kaynaklar ve modelin sınırları</summary>
+   <p>Şema, Pratt &amp; Whitney Canada 3013242 bakım kitabındaki <a href="https://studylib.net/doc/28485616/pdfcoffee.com-mm-pt6a-21-27-28" target="_blank" rel="noopener noreferrer">73-10-02 yakıt pompası</a> ve <a href="https://studylib.net/doc/28485616/pdfcoffee.com-mm-pt6a-21-27-28" target="_blank" rel="noopener noreferrer">73-20-00 yakıt kontrol ünitesi</a> açıklamalarını esas alır. Bağlantılar üçüncü taraf arşivindeki kopyaları açar.</p>
+   <p><a href="https://www.bgaerospace.com/wp-content/uploads/2022/12/PT6A-27-PCE-52303-BG-Aero-spec.pdf#page=1" target="_blank" rel="noopener noreferrer">PCE-52303 parça listesinde</a> 025323-101-03 pompası ile 2524440-9 yakıt kontrol ünitesi (FCU) birlikte geçiyor. Diğer motorlarda donanım değişebilir.</p>
+   <p>Şema seçilen beş yolu gösterir. Çalıştırma akış kontrolü (SFC) sonrasındaki dağıtımı kapsamaz. İç kanal çapları, delik konumları ve valf eşikleri bu çizimden çıkarılamaz. Ana montajdaki tüm hidrolik geçişler doğrulanmadı. Bakım ve imalat için kullanılamaz.</p>
+  </details>
+ </footer>
+</main>
+<script>
+'use strict'
+const byId=id=>document.getElementById(id)
+const modes=[
+ ['dozaj','Ana besleme','Pompadan dozaj iğnesine','Yakıt önce giriş süzgecini, sonra dişli pompayı ve çıkış filtresini geçer. Yakıt kontrol ünitesinde (FCU) iğne ile kovan arasındaki açıklık, çalıştırma akış kontrolüne (SFC) giden yakıt miktarını belirler.','P1 ve P2 geçişlerini gövde kesitinde inceleyebilirsin. İğne sabit konumda. Süzgeç ve filtre üzerindeki değerler süzme derecesini gösteriyor.',[[137,'Dozaj iğnesini aç'],['cut','FCU kesitini aç']]],
+ ['baypas','Basınç farkı','FCU baypası','Diyafram, P1 ile P2 arasındaki basınç farkını yay kuvvetiyle dengeler. Sürgü dönüşe giden yakıtı ayarlayarak dozaj valfindeki basınç farkını yaklaşık sabit tutar. Yay altındaki bimetal diskler sıcaklık etkisini dengeler.','İç deliklerin konumu ve dönüş yolunun tamamı doğrulanmadı.',[[139,'Baypas valfini aç'],[145,'FCU gövdesini aç']]],
+ ['tahliye','Yüksek basınç','Paralel tahliye kolu','Yüksek basınç tahliye valfi normalde kapalıdır. Giriş basıncı yay kuvvetini aştığında yakıtı dönüşe yönlendirir. Bu yol FCU baypasına paraleldir.','Vurgulanan yol valfin açıldığı durumu gösteriyor. Açma basıncı, yay davranışı ve gövde içindeki bağlantılar doğrulanmadı.',[[140,'Tahliye valfini aç'],[139,'Baypasla karşılaştır']]],
+ ['donus','Pompa ve yataklar','Dönen yakıt nereye gider?','Dönüş regülatörü pompa yataklarına basınç sağlar. Fazla yakıt, 74 µm giriş süzgecinden sonraki emiş hattına katılır. Yatak kolu ile emişe dönen kol burada ayrılır.','Pompa regülatörü ve yatak burçları seçilebilir. Dönen dişliler ile yataklara kadar olan bütün kanallar için ölçüm verisi yok.',[[124,'Dönüş regülatörünü aç'],[112,'Ön yatak burcunu aç']]],
+ ['filtre','Pompa çıkışı','Filtre tıkandığında','Pompa çıkışındaki 10 µm filtre tıkandığında filtre baypası, yakıtın bu kartuşu atlayıp FCU girişine ulaşmasına izin verir. Bu kolun görevi FCU içindeki basınç farkını düzenleyen valften farklıdır.','Filtre ve baypas valfi ayrı parçalar. Filtre gözenekleri, açma eşiği ve basınç kaybı hesaplanmadı.',[[127,'Filtre baypasını aç'],[122,'Çıkış filtresini aç']]]
+]
+const destination=id=>id==='cut'?'./#mode=cut&subsystem=fcu-dozaj&axis=x&pos=1544.5':'./#part=07-'+id+'-001&isolate=1'
+const ext='<svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 14 14 4M5 4h9v9"/></svg>'
+const icons={
+ s:'M0 -14 14 0 0 14 -14 0ZM-7 -7 7 7M-10 -3 3 10M-3 -10 10 3',
+ p:'M-3 -7a7 7 0 1 0 0 .01M-10 -7h7M11 7a7 7 0 1 0 0 .01M4 7h7M-3 -4h5M1 4h4',
+ f:'M-11 -12H11V12H-11ZM-11 0h4l3 -8 4 16 4 -16 3 8h4',
+ m:'M-14 -7 0 0 -14 7ZM14 -7 0 0 14 7ZM0 -1V-12M-6 -12H6',
+ b:'M-13 6H13M-10 12V1H10V12M0 1V-4M-13 -4Q0 -16 13 -4ZM-6 -13H6',
+ v:'M-14 0h5v-7l7 7 -7 7v-7M-2 0h3l2 -7 3 14 3 -14 2 7h3',
+ r:'M-12 -6h14M-12 6h14M-5 -11v22M2 -11v22M2 0h2l2 -6 3 12 2 -6h3',
+ j:'M13 0a13 13 0 1 0 0 .01M6 0a6 6 0 1 0 0 .01M0 -11v3M0 8v3M-11 0h3M8 0h3'
+}
+const nodes=[
+ [117,'s','Süzgeç','74 µm','0124',[96,129],[59,70]],
+ [114,'p','Pompa','Dişli çifti','0124',[263,129],[59,182]],
+ [122,'f','Çıkış filtresi','10 µm','012',[432,129],[59,295]],
+ [127,'v','Filtre baypası','','4',[432,40],[172,295]],
+ [137,'m','Dozaj valfi','','04',[648,129],[59,445]],
+ [139,'b','FCU baypası','','1',[648,245],[181,445]],
+ [140,'v','Tahliye','','2',[648,331],[294,445]],
+ [124,'r','Dönüş regülatörü','','123',[328,410],[187,137]],
+ [112,'j','Pompa yatakları','','3',[425,282],[281,254]]
+]
+const wide=[
+ ['0124','M15 129H96H263H352',[34,129,0],[213,129,0],[319,129,0]],
+ ['012','M352 129H432H518',[395,129,0],[483,129,0]],
+ ['4','M352 129V53Q352 40 365 40H505Q518 40 518 53V129',[386,40,0],[518,88,90]],
+ ['0124','M518 129H550'],
+ ['04','M550 129H792',[597,129,0],[719,129,0]],
+ ['12','M550 129V245',[550,202,90]],
+ ['1','M550 245H763',[599,245,0],[707,245,0]],
+ ['2','M550 245V321Q550 331 560 331H763',[599,331,0],[707,331,0]],
+ ['1','M763 245V331',[763,289,90]],
+ ['123','M763 331V397Q763 410 750 410H425',[763,373,90],[525,410,180]],
+ ['3','M425 410V282',[425,347,-90]],
+ ['123','M425 410H191Q178 410 178 397V129',[236,410,180],[178,247,-90]]
+]
+const slim=[
+ ['0124','M59 7V236',[59,25,90],[59,151,90],[59,221,90]],
+ ['012','M59 236V357',[59,260,90]],
+ ['4','M59 236H162Q172 236 172 246V347Q172 357 162 357H59',[111,236,0],[172,261,90],[114,357,180]],
+ ['0124','M59 357V385'],
+ ['04','M59 385V578',[59,410,90],[59,539,90]],
+ ['12','M59 385H181',[126,385,0]],
+ ['1','M181 385V536',[181,412,90],[181,519,90]],
+ ['2','M181 385H284Q294 385 294 395V536',[237,385,0],[294,519,90]],
+ ['1','M181 536H294',[238,536,0]],
+ ['123','M294 536H333Q343 536 343 526V147Q343 137 333 137H281',[343,408,-90],[343,206,-90]],
+ ['3','M281 137V254',[281,186,90]],
+ ['123','M281 137H59',[238,137,180],[115,137,180]]
+]
+const compact=matchMedia('(max-width:720px)')
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+const text=(x,y,label,cls='tag',anchor='middle')=>'<text class="'+cls+'" x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+label+'</text>'
+function draw(i) {
+ const svg=byId('diagram'),m=compact.matches
+ const active=routes=>routes.includes(i)?' live':''
+ svg.setAttribute('viewBox',m?'0 0 360 593':'0 0 840 480')
+ const joints=m?[[59,137,'01234'],[59,236,'0124'],[59,357,'0124'],[59,385,'0124'],[181,385,'12'],[294,536,'123'],[281,137,'123']]:[[178,129,'01234'],[352,129,'0124'],[518,129,'0124'],[550,129,'0124'],[550,245,'12'],[763,331,'123'],[425,410,'123']]
+ let drawing=m?
+  text(76,19,'Giriş','tag','start')+text(73,575,'SFC’ye','tag','start')+text(84,380,'P1','signal')+text(82,542,'P2','signal')+text(324,352,'Po','signal'):
+  text(14,110,'Giriş','tag','start')+text(813,134,'SFC')+text(553,110,'P1','signal')+text(716,110,'P2','signal')+text(613,399,'Po','signal')+text(21,31,'POMPA','caption','start')+text(571,31,'YAKIT KONTROLÜ','caption','start')
+ for(const [routes,path,...arrows] of m?slim:wide){
+  drawing+='<g class="route'+active(routes)+'"><path class="edge" d="'+path+'"/><path class="flow" d="'+path+'"/>'
+  for(const [x,y,turn] of arrows)drawing+='<path class="arrow" transform="translate('+x+' '+y+') rotate('+turn+')" d="M-6 -7 7 0 -6 7Z"/>'
+  drawing+='</g>'
+ }
+ for(const [x,y,routes] of joints)drawing+='<g class="'+active(routes)+'"><circle class="joint" cx="'+x+'" cy="'+y+'" r="5"/></g>'
+ for(const [id,icon,l1,l2,routes,desktop,mobile] of nodes){
+  const [x,y]=m?mobile:desktop
+  let dx=0,dy=41,align='middle'
+  if(m && [117,114].includes(id)){dx=34;dy=0;align='start'}
+  if(!m && id===127)dy=43
+  if(!m && id===112)dy=-35
+  if(m && id===124)dy=-35
+  const name=l1+' '+l2+' · 3B aç, yeni sekme'
+  drawing+='<a transform="translate('+x+' '+y+')" class="node'+active(routes)+'" href="'+destination(id)+'" target="_blank" rel="noopener" aria-label="'+name+'"><title>'+name+'</title><rect x="-23" y="-23" width="46" height="46" rx="12"/><path d="'+icons[icon]+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" fill="none"/>'+text(dx,dy,l1,'label',align)+(l2?text(dx,dy+16,l2,'value',align):'')+'</a>'
+ }
+ svg.innerHTML=drawing
+}
+function display(){
+ const ix=Math.max(0,modes.findIndex(row=>'#'+row[0]===location.hash))
+ const [key,category,title,body,comment,links]=modes[ix]
+ for(const a of document.querySelectorAll('.modes a')){
+  if(a.hash==='#'+key){a.setAttribute('aria-current','true');byId('trail').textContent='0'+(ix+1)+' · '+a.lastChild.textContent}
+  else a.removeAttribute('aria-current')
+ }
+ for(const [field,copy] of Object.entries({kicker:category,title,explain:body,evidence:comment}))byId(field).textContent=copy
+ const part=(id,name)=>'<a href="'+destination(id)+'" target="_blank" rel="noopener">'+name+'</a>'
+ if(key==='baypas')byId('evidence').insertAdjacentHTML('afterbegin',part(195,'Diyafram')+' ve iki '+part(196,'bimetal disk')+' ayrı katılar olarak modellendi. ')
+ if(key==='tahliye')byId('evidence').insertAdjacentHTML('afterbegin',part(199,'Tahliye oturağı')+' ayrı bir parçadır. ')
+ byId('parts').innerHTML=links.map(([id,label])=>'<a class="cta" target="_blank" rel="noopener" href="'+destination(id)+'">'+label+ext+'</a>').join('')
+ draw(ix)
+}
+function animate(enabled){
+ document.body.classList.toggle('running',enabled)
+ byId('toggleIcon').setAttribute('d',enabled?'M3 2H7V14H3ZM10 2H14V14H10Z':'M3 1 14 8 3 15Z')
+ byId('toggle').querySelector('span').textContent=enabled?'Duraklat':'Oynat'
+ byId('toggle').setAttribute('aria-label',enabled?'Akış hareketini duraklat':'Akış hareketini oynat')
+}
+byId('toggle').onclick=()=>animate(!document.body.classList.contains('running'))
+motion.addEventListener('change',()=>animate(!motion.matches))
+compact.addEventListener('change',display)
+addEventListener('hashchange',display)
+animate(!motion.matches)
+display()
+</script>
+</body>
+</html>
