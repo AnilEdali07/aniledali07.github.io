@@ -28,11 +28,11 @@
 .pt6-launch a.primary{display:inline-flex;border-radius:7px;background:#bc410d;color:white;font-weight:700;padding:13px 20px;text-decoration:none}
 .pt6-launch a.primary:hover{background:#953509}
 .pt6-card{grid-column:1/-1}
-.pt6-card .cover{background:#f1f5f7;aspect-ratio:2.2}
+.wk-cards .pt6-card .cover{background:#f1f5f7;aspect-ratio:2.2}
 .pt6-card .cover img{object-fit:contain}
 @media(min-width:760px){
 .pt6-card{display:grid;grid-template-columns:1.5fr 1fr;align-items:center}
-.pt6-card .cover{width:100%;height:100%;aspect-ratio:auto;min-height:265px}
+.wk-cards .pt6-card .cover{width:100%;height:100%;aspect-ratio:auto;min-height:265px}
 }
 .pt6-views{margin:1.5rem 0;display:flex;flex-wrap:wrap;gap:8px}
 .pt6-views label{border-radius:7px;border:1px solid #ccd1d5;cursor:pointer;padding:9px 14px;font-weight:600}
@@ -82,10 +82,7 @@
  <section id="projeler" class="work"><div class="wrap">
   <div class="section-head"><h2>Seçili projeler<span>.</span></h2><div class="filters" role="group" aria-label="Projeleri filtrele"><button type="button" aria-pressed="true" data-filter="all">Tümü</button><button type="button" aria-pressed="false" data-filter="analiz">Analiz</button><button type="button" aria-pressed="false" data-filter="simulasyon">Simülasyon</button><button type="button" aria-pressed="false" data-filter="tasarim">Tasarım</button><button type="button" aria-pressed="false" data-filter="imalat">İmalat</button></div></div>
   <div class="sr" id="count" role="status"></div>
-  <div class="cards"><a class="card pt6-card" href="#pt6a-27" data-set="tasarim" aria-label="PT6A-27 turboprop motor projesini incele">
- <div class="cover"><img src="gorseller/pt6-kesit.svg" alt="" loading="lazy"></div>
- <div class="desc"><p class="tag">Mekanik tasarım · CAD</p><h3>PT6A-27 turboprop motor</h3><p>Sekiz modüllü bir kesit modeli üzerinden güç aktarımını, kanat profillerini ve yataklara ulaşan yağ yollarını inceledim.</p><span class="more"><svg class="ic ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>3B model ve proje detayı</span></div>
-</a><a class="card bitirme" href="#bitirme" data-set="analiz" aria-label="Santrifüj kompresör çarkı projesini incele">
+  <div class="cards"><a class="card bitirme" href="#bitirme" data-set="analiz" aria-label="Santrifüj kompresör çarkı projesini incele">
  <div class="cover"><img src="gorseller/gerilme.webp" alt="" loading="lazy"></div>
  <div class="desc"><p class="tag">Yapısal analiz</p><h3>Santrifüj kompresör çarkı</h3><p>Akış basıncı ve dönme yükü altında en yüksek gerilmenin kanat köklerinde oluştuğunu hesapladım.</p><span class="more"><svg class="ic ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Projeyi incele</span></div>
 </a><a class="card simulasyon" href="#simulasyon" data-set="simulasyon analiz" aria-label="Akıncı uçuş simülasyonu projesini incele">
@@ -114,7 +111,10 @@
  </a><a class="card otomat" href="#otomat" data-set="imalat simulasyon" aria-label="Kartlı torna ucu otomatı projesini incele">
    <div class="cover"><img src="gorseller/atolye.svg" loading="lazy" alt=""></div>
    <div class="desc"><p class="tag">Atölye fikri</p><h3>Kartlı torna ucu otomatı</h3><p>Torna uçlarını tezgâhların yakınına taşıyarak yürüme ve bekleme süresini kısaltmayı amaçladım.</p><span class="more"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3 21 12 6 21z"/></svg>Kartla uç almayı dene</span></div>
- </a></div>
+ </a><a class="card pt6-card" href="#pt6a-27" data-set="tasarim" aria-label="Yapay zekâ destekli PT6A-27 tasarım projesini incele">
+ <div class="cover"><img src="gorseller/pt6-kesit.svg" alt="" loading="lazy"></div>
+ <div class="desc"><p class="tag">Mekanik tasarım · CAD</p><h3>Yapay zekâ destekli PT6A-27 tasarım projesi</h3><p>PT6A-27 turboprop motorunun sekiz modülünü 3B ortamda modelledim. Etkileşimli kesitte dişlilerin hareketini ve yağ yollarını inceleyebilirsiniz.</p><span class="more"><svg class="ic ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>3B model ve proje detayı</span></div>
+</a></div>
  </div></section>
  <section id="deneyim" class="experience"><div class="wrap">
   <div class="section-head"><h2>Staj deneyimim<span>.</span></h2><p class="mono">2024 — 2026</p></div>
@@ -135,8 +135,8 @@
  <div class="toolbar"><span class="mono">Proje detayı</span><button type="button" id="copy"><svg class="ic ic-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="13" x="8" y="8" rx="2"/><path d="M15 5V4q0-1-1-1H4Q3 3 3 4v10q0 1 1 1h1"/></svg><span>Bağlantıyı kopyala</span></button><button type="button" id="close" aria-label="Projeyi kapat"><svg class="ic ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
  <article data-project="pt6a-27" hidden>
  <p class="tag">Mekanik tasarım · CAD</p>
- <h2 tabindex="-1" id="title-pt6a-27">PT6A-27 turboprop motor</h2>
- <p class="summary">Güç türbininden pervane miline kadar hareket nasıl aktarılıyor? Bu yolu izlemek için açık teknik belgelerden yararlanarak PT6A-27’nin sekiz modülünü aynı koordinat sisteminde bir araya getirdim.</p>
+ <h2 tabindex="-1" id="title-pt6a-27">Yapay zekâ destekli PT6A-27 tasarım projesi</h2>
+ <p class="summary">PT6A-27’nin güç türbininden pervane miline kadar hareketi nasıl aktardığını incelemek için sekiz modüllü bir CAD modeli oluşturdum. Teknik belgeleri karşılaştırırken ve modelleme kodunu geliştirirken yapay zekâdan yararlandım.</p>
  <dl class="values"><div><dt>Montaj</dt><dd>3.078 katı</dd></div><div><dt>Kanat kesitleri</dt><dd>132 profil</dd></div><div><dt>Yağ yolları</dt><dd>151 kontrol mastarı</dd></div></dl>
  <div class="pt6-launch"><a class="primary" href="pt6/" target="_blank" rel="noopener">3B motoru incele ↗</a><span>Motorun tüm görünümleri yaklaşık 31,3 MB · Yeni sekmede açılır</span></div>
  <p class="fine">Motoru sürükleyerek döndür, yakınlaştır ve bir parça seç. Gaz üreticisini ve serbest türbini ayrı ayrı çalıştırabilir, dişlileri adım adım ilerletebilirsin. İlk üç kompresör rotorundan bir kanat seçip Kord farkı görünümünde iki kesiti karşılaştırabilirsin.</p>
